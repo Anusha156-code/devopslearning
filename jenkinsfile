@@ -1,0 +1,26 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Clone') {
+            steps {
+                git 'YOUR_GITHUB_REPO_LINK'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh 'docker build -t mywebsite .'
+            }
+        }
+
+        stage('Run Container') {
+            steps {
+                sh 'docker stop mycontainer || true'
+                sh 'docker rm mycontainer || true'
+                sh 'docker run -d -p 80:80 --name mycontainer mywebsite'
+            }
+        }
+    }
+}
